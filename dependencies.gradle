@@ -21,15 +21,15 @@ dependencies {
 
     // The compatibility stack used by the default EvenMoBends development client.
     // These are deliberately not published as hard dependencies of EvenMoBends.
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.21:dev")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.51:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.24:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.54:dev")
     runtimeOnlyNonPublishable("industries.angelic.vintageresourcify:VintageResourcify:1.0.6:dev")
     runtimeOnlyNonPublishable("industries.angelic.vrap:vrap:1.0.3:dev")
     runtimeOnlyNonPublishable("com.falsepattern:forgelin-mc1.7.10:2.4.3-2.4.10")
     runtimeOnlyNonPublishable("tcb.spiderstpo:Spiders-2.0-1.7.10:0.1.2")
 
     // devOnlyNonPublishable includes both compile and non-published runtime scopes.
-    devOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.15:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.18:dev")
     // Models, animation evaluation, rendering and resource-pack CEM support.
     implementation(salamanderDependency)
     // GTNHLib provides JOML in game through its dependency loader; Salamander's CPU renderer needs it in tests.
@@ -37,7 +37,7 @@ dependencies {
     // Salamander's Java 8 artifact calls the stubs normally provided by the GTNH runtime loader.
     testRuntimeOnly("xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1:downgraded-8")
     devOnlyNonPublishable("industries.angelic.angellib:AngelLib:1.0.4:dev")
-    devOnlyNonPublishable("com.github.GTNewHorizons:ModularUI2:2.4.6-1.7.10:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:ModularUI2:2.4.7-1.7.10:dev")
     compileOnly(wawelAuthDependency)
     testImplementation(wawelAuthDependency)
     // SSB and Wawel Auth must be tested separately. Supply a local SSB development jar to opt in.
@@ -50,7 +50,7 @@ dependencies {
     } else {
         runtimeOnlyNonPublishable(wawelAuthDependency)
     }
-    devOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.8-GTNH:dev")
+    devOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.9-GTNH:dev")
     // Belt baubles, for worn lanterns (client/render/WornLanternRenderer).
     compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.3.2-GTNH:dev") { transitive = false }
     compileOnly(rfg.deobf("curse.maven:special-mobs-59968:7581890")) // 4.2.3
