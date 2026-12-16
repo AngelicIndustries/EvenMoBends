@@ -20,12 +20,13 @@ import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.client.event.RenderLivingEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.common.MinecraftForge;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
 /**
- * The Aether draws its accessories after the player, from its own copy of the player's transforms, on models of its
+ * The Aether draws its accessories after the player or with its specials, from its own copy of the player's transforms, on models of its
  * own posed like vanilla: on a bending player they float off the limbs. Their parts are swapped for stand-ins. While
  * the Aether draws a player this mod drew this frame, they draw the real part on that player's bones; anywhere else,
  * such as the first-person glove, they draw it as before.
@@ -146,15 +147,30 @@ public final class AetherCompat {
         DRAWN.put(entity, new Drawn(frame, entity, matrix, pose));
     }
 
+    // Older Aether builds draw the accessories after the player, newer ones with the player's specials.
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void beforeAccessories(RenderLivingEvent.Post event) {
-        Drawn drawn = DRAWN.get(event.entity);
-        current = drawn != null && drawn.frame == frame ? drawn : null;
+        open(event.entity);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public void afterAccessories(RenderLivingEvent.Post event) {
         current = null;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void beforeSpecials(RenderPlayerEvent.Specials.Pre event) {
+        open(event.entityPlayer);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public void afterSpecials(RenderPlayerEvent.Specials.Pre event) {
+        current = null;
+    }
+
+    private static void open(Entity entity) {
+        Drawn drawn = DRAWN.get(entity);
+        current = drawn != null && drawn.frame == frame ? drawn : null;
     }
 
     @SubscribeEvent
