@@ -82,6 +82,11 @@ extends ModelBiped implements BipedRigModel {
     private BendsGeometry geometry;
     private String geometryName;
 
+    /** Whether this is the renderer's armor model, outer or inner, rather than the player's own. */
+    public boolean isArmor() {
+        return this.modelScale == 1 || this.modelScale == 0.5f;
+    }
+
     public String geometryName() {
         if (this.modelScale == 1) return "player_armor_outer";
         if (this.modelScale == 0.5f) return "player_armor_inner";
@@ -289,9 +294,11 @@ extends ModelBiped implements BipedRigModel {
         } else {
             this.renderGeometry(p_78088_7_);
         }
-        // A face-only player pack, such as Just Expressions, draws its face on this head, turned as it is.
-        PackFaces.draw(this, argEntity, p_78088_2_, p_78088_3_, p_78088_4_, this.headRotationY, this.headRotationX,
-            p_78088_7_);
+        // A face-only player pack, such as Just Expressions, draws its face on this head, turned as it is. Not on an
+        // armor model: the helmet's pass would draw the face again, and on an invisible player it showed through the
+        // helmet.
+        if (!this.isArmor()) PackFaces.draw(this, argEntity, p_78088_2_, p_78088_3_, p_78088_4_, this.headRotationY,
+            this.headRotationX, p_78088_7_);
     }
 
     /** For SwimRoom on the next frame: how far this player's pose reaches, and while lying in the stroke. */
