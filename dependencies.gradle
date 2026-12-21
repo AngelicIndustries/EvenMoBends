@@ -10,7 +10,7 @@ dependencies {
     }
     // Provider skins must retain vanilla download hooks so Salamander can preserve expression-slot alpha.
     // Supply a local Wawel Auth development jar with -PwawelAuthJar, e.g. a build with an unpublished skin API.
-    def wawelAuthDependency = "industries.angelic.wawelauth:WawelAuth:1.0.6:dev"
+    def wawelAuthDependency = "industries.angelic.wawelauth:WawelAuth:1.0.7:dev"
     if (project.hasProperty("wawelAuthJar")) {
         def wawelAuthJar = file(project.property("wawelAuthJar"))
         if (!wawelAuthJar.isFile()) {
@@ -21,15 +21,15 @@ dependencies {
 
     // The compatibility stack used by the default EvenMoBends development client.
     // These are deliberately not published as hard dependencies of EvenMoBends.
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.24:dev")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.54:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.28:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.59:dev")
     runtimeOnlyNonPublishable("industries.angelic.vintageresourcify:VintageResourcify:1.0.6:dev")
     runtimeOnlyNonPublishable("industries.angelic.vrap:vrap:1.0.3:dev")
     runtimeOnlyNonPublishable("com.falsepattern:forgelin-mc1.7.10:2.4.3-2.4.10")
     runtimeOnlyNonPublishable("tcb.spiderstpo:Spiders-2.0-1.7.10:0.1.2")
 
     // devOnlyNonPublishable includes both compile and non-published runtime scopes.
-    devOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.18:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.21:dev")
     // Models, animation evaluation, rendering and resource-pack CEM support.
     implementation(salamanderDependency)
     // GTNHLib provides JOML in game through its dependency loader; Salamander's CPU renderer needs it in tests.
@@ -50,7 +50,7 @@ dependencies {
     } else {
         runtimeOnlyNonPublishable(wawelAuthDependency)
     }
-    devOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.9-GTNH:dev")
+    devOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.10-GTNH:dev")
     // Belt baubles, for worn lanterns (client/render/WornLanternRenderer).
     compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.3.2-GTNH:dev") { transitive = false }
     compileOnly(rfg.deobf("curse.maven:special-mobs-59968:7581890")) // 4.2.3
@@ -58,7 +58,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:VillageNames:4.6.2-GTNH:dev")
 
     // Off-hand items and blocking, in the development client by default.
-    devOnlyNonPublishable("com.github.GTNewHorizons:Backhand:1.9.0:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:Backhand:1.9.2:dev")
     // Backpacks, the copter pack and the coal jetpack worn on the back.
     if (project.hasProperty("adventureBackpackJar")) {
         def backpackJar = file(project.property("adventureBackpackJar"))
@@ -67,7 +67,7 @@ dependencies {
         }
         devOnlyNonPublishable(files(backpackJar))
     } else {
-        devOnlyNonPublishable("com.github.GTNewHorizons:AdventureBackpack2:1.5.3-GTNH:dev")
+        devOnlyNonPublishable("com.github.GTNewHorizons:AdventureBackpack2:1.5.4-GTNH:dev")
     }
     if (project.hasProperty("justAShieldJar")) {
         def shieldJar = file(project.property("justAShieldJar"))
